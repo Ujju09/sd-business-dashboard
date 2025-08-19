@@ -60,7 +60,7 @@ export function StockOverview() {
             title="Total Stock Orders"
             value={data?.stock_summary.total_stock_orders || 0}
             icon={Package}
-            variant="primary"
+            variant="info"
             description="Anonymous dealer orders"
             loading={loading}
           />

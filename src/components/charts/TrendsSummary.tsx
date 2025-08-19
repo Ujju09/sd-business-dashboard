@@ -42,7 +42,7 @@ export function TrendsSummary() {
   }
 
   // Calculate summary statistics
-  const calculateGrowthRate = <T extends Record<string, any>>(trends: T[], key: keyof T) => {
+  const calculateGrowthRate = (trends: Array<Record<string, unknown>>, key: string) => {
     if (trends.length < 2) return 0;
     const current = Number(trends[trends.length - 1]?.[key]) || 0;
     const previous = Number(trends[trends.length - 2]?.[key]) || 0;
@@ -50,8 +50,8 @@ export function TrendsSummary() {
     return ((current - previous) / previous * 100);
   };
 
-  const totalQuantityGrowth = calculateGrowthRate(data.quantity_billed_trends, 'total_quantity');
-  const totalOrdersGrowth = calculateGrowthRate(data.order_trends, 'total_orders');
+  const totalQuantityGrowth = calculateGrowthRate(data.quantity_billed_trends as unknown as Array<Record<string, unknown>>, 'total_quantity');
+  const totalOrdersGrowth = calculateGrowthRate(data.order_trends as unknown as Array<Record<string, unknown>>, 'total_orders');
 
   // Get latest month data
   const latestQuantity = data.quantity_billed_trends[data.quantity_billed_trends.length - 1];

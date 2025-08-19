@@ -4,12 +4,13 @@ const API_BASE_URL = 'https://sylvia-production.up.railway.app/api/v1';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   const requestId = Math.random().toString(36).substring(2, 8);
   console.group(`🔄 [${requestId}] BI Proxy Request`);
   
   try {
+    const resolvedParams = await params;
     const authHeader = request.headers.get('authorization');
     console.log('📧 Auth Header:', authHeader ? `✅ Present (${authHeader.substring(0, 20)}...)` : '❌ Missing');
     
@@ -23,7 +24,7 @@ export async function GET(
     }
 
     // Construct the full path from the dynamic segments
-    const apiPath = params.path.join('/');
+    const apiPath = resolvedParams.path.join('/');
     const searchParams = request.nextUrl.searchParams.toString();
     
     // Fix URL construction - remove extra slash
@@ -47,7 +48,7 @@ export async function GET(
 
     // Check if response has content
     const contentType = response.headers.get('content-type');
-    let data: any;
+    let data: unknown;
 
     if (contentType?.includes('application/json')) {
       data = await response.json();

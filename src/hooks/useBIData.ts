@@ -103,7 +103,11 @@ export function useDepotAnalytics(
 ): APIHookReturn<DepotAnalyticsResponse> {
   return useBIQuery(
     () => fetchDepotAnalytics(filters),
-    [filters.start_date, filters.end_date, filters.include_stock]
+    [
+      typeof filters.start_date === 'string' ? filters.start_date : undefined,
+      typeof filters.end_date === 'string' ? filters.end_date : undefined,
+      Boolean(filters.include_stock)
+    ]
   );
 }
 

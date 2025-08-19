@@ -127,28 +127,28 @@ async function biApiFetch<T>(endpoint: string, params?: Record<string, string | 
 export async function fetchExecutiveSummary(
   filters: CommonFilters = {}
 ): Promise<ExecutiveSummaryResponse> {
-  return biApiFetch<ExecutiveSummaryResponse>('executive-summary/', filters);
+  return biApiFetch<ExecutiveSummaryResponse>('executive-summary/', filters as Record<string, string | number | boolean | string[]>);
 }
 
 // Stock Analytics API  
 export async function fetchStockAnalytics(
   filters: CommonFilters & { product_ids?: string[] } = {}
 ): Promise<StockAnalyticsResponse> {
-  return biApiFetch<StockAnalyticsResponse>('stock-analytics/', filters);
+  return biApiFetch<StockAnalyticsResponse>('stock-analytics/', filters as Record<string, string | number | boolean | string[]>);
 }
 
 // Monthly Trends API
 export async function fetchMonthlyTrends(
   filters: MonthlyTrendsFilters = {}
 ): Promise<MonthlyTrendsResponse> {
-  return biApiFetch<MonthlyTrendsResponse>('monthly-trends/', filters);
+  return biApiFetch<MonthlyTrendsResponse>('monthly-trends/', filters as Record<string, string | number | boolean | string[]>);
 }
 
 // Depot Analytics API
 export async function fetchDepotAnalytics(
   filters: Omit<CommonFilters, 'depot_id'> = {}
 ): Promise<DepotAnalyticsResponse> {
-  return biApiFetch<DepotAnalyticsResponse>('depot-analytics/', filters);
+  return biApiFetch<DepotAnalyticsResponse>('depot-analytics/', filters as Record<string, string | number | boolean | string[]>);
 }
 
 // Operations Live API

@@ -18,7 +18,10 @@ export async function loginAction(formData: FormData) {
     const response = await authAPI.login(credentials);
     
     // Set the auth cookie
-    await setAuthCookie(response.key);
+    if (!response.key && !response.token) {
+      return { error: 'No authentication token received from server' };
+    }
+    await setAuthCookie(response.key || response.token!);
     
     return { success: true };
   } catch (error: unknown) {

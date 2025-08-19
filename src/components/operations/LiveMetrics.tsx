@@ -81,7 +81,7 @@ export function LiveMetrics() {
             title="Orders Created"
             value={data?.today_metrics.orders_created || 0}
             icon={Package}
-            variant="primary"
+            variant="info"
             description="Today's new orders"
             loading={loading}
           />
@@ -125,7 +125,7 @@ export function LiveMetrics() {
             title="Stock Orders"
             value={data?.today_metrics.stock_orders_created || 0}
             icon={Activity}
-            variant="secondary"
+            variant="default"
             description="Inventory movements"
             loading={loading}
           />
