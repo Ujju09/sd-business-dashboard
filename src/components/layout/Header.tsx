@@ -11,8 +11,6 @@ import {
   User,
   LogOut,
   Filter,
-  Download,
-  Bell,
   ChevronDown,
   X,
 } from 'lucide-react';
@@ -80,8 +78,8 @@ export function Header({
                 <Filter className="h-4 w-4" />
                 <span>Filters</span>
                 {hasActiveFilters && (
-                  <Badge variant="primary" className="ml-1 h-4 w-4 p-0 text-xs">
-                    !
+                  <Badge variant="default" className="ml-1 h-4 w-4 p-0 text-xs">
+                    ℹ
                   </Badge>
                 )}
                 <ChevronDown className={clsx(
@@ -198,21 +196,6 @@ export function Header({
             </div>
           )}
 
-          {/* Export Button */}
-          <Button variant="outline" size="sm">
-            <Download className="h-4 w-4 mr-2" />
-            Export
-          </Button>
-
-          {/* Notifications */}
-          <div className="relative">
-            <Button variant="ghost" size="sm" className="relative">
-              <Bell className="h-5 w-5" />
-              <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs">
-                3
-              </Badge>
-            </Button>
-          </div>
 
           {/* User Menu */}
           <div className="relative">
