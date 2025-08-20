@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
+import { FilterProvider } from '@/contexts/FilterContext';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
@@ -34,19 +35,21 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="flex h-screen">
-        {/* Sidebar */}
-        <Sidebar />
-        
-        {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 lg:pl-0">
-          {/* Content */}
-          <main className="flex-1 overflow-auto">
-            {children}
-          </main>
+    <FilterProvider>
+      <div className="min-h-screen bg-background">
+        <div className="flex h-screen">
+          {/* Sidebar */}
+          <Sidebar />
+          
+          {/* Main Content Area */}
+          <div className="flex-1 flex flex-col min-w-0 lg:pl-0">
+            {/* Content */}
+            <main className="flex-1 overflow-auto">
+              {children}
+            </main>
+          </div>
         </div>
       </div>
-    </div>
+    </FilterProvider>
   );
 }

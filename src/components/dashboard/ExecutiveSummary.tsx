@@ -1,6 +1,7 @@
 'use client';
 
 import { useExecutiveSummary, useOperationsLive } from '@/hooks/useBIData';
+import { useFilters } from '@/contexts/FilterContext';
 import { KPICard } from '@/components/ui/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -15,7 +16,8 @@ import {
 import { motion } from 'framer-motion';
 
 export function ExecutiveSummary() {
-  const { data: executiveData, loading: executiveLoading, error: executiveError } = useExecutiveSummary();
+  const { filters, hasActiveFilters } = useFilters();
+  const { data: executiveData, loading: executiveLoading, error: executiveError } = useExecutiveSummary(filters);
   const { data: operationsData, loading: operationsLoading, lastUpdated } = useOperationsLive(30000);
 
   const loading = executiveLoading || operationsLoading;
@@ -66,9 +68,16 @@ export function ExecutiveSummary() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold text-foreground">Executive Summary</h2>
-          <p className="text-sm text-muted-foreground">
-            {executiveData?.date_range && `Data for: ${executiveData.date_range}`}
-          </p>
+          <div className="flex items-center space-x-2">
+            <p className="text-sm text-muted-foreground">
+              {executiveData?.date_range && `Data for: ${executiveData.date_range}`}
+            </p>
+            {hasActiveFilters && (
+              <Badge variant="info" className="text-xs">
+                Filtered
+              </Badge>
+            )}
+          </div>
         </div>
         <div className="flex items-center space-x-2">
           {lastUpdated && (
