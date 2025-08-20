@@ -49,9 +49,6 @@ class AuthAPI {
   }
 
   async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    console.log('🌐 Making login API call to:', `${BASE_URL}/auth/login`);
-    console.log('🌐 Request payload:', credentials);
-    
     try {
       const response = await fetch(`${BASE_URL}/auth/login`, {
         method: 'POST',
@@ -61,16 +58,10 @@ class AuthAPI {
         body: JSON.stringify(credentials),
       });
 
-      console.log('🌐 API response status:', response.status);
-      console.log('🌐 API response headers:', Object.fromEntries(response.headers.entries()));
-      
       const result = await this.handleResponse<AuthResponse>(response);
-      console.log('🌐 Parsed API response:', result);
       
       return result;
     } catch (error) {
-      console.error('🌐 Network error during login:', error);
-      
       if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
         throw new Error('Network error: Unable to connect to the server. Please check your internet connection and try again.');
       }
@@ -81,13 +72,9 @@ class AuthAPI {
 
   async logout(): Promise<void> {
     // No server-side logout API available - handle locally only
-    console.log('🌐 Performing local logout (no server API call needed)');
   }
 
   async getCurrentUser(token: string): Promise<User> {
-    console.log('🌐 Fetching user data from:', `${BASE_URL}/auth/profile`);
-    console.log('🌐 Using token:', token ? `${token.substring(0, 10)}...` : 'null');
-    
     try {
       const response = await fetch(`${BASE_URL}/auth/profile`, {
         method: 'GET',
@@ -96,16 +83,10 @@ class AuthAPI {
         },
       });
 
-      console.log('🌐 User API response status:', response.status);
-      console.log('🌐 User API response headers:', Object.fromEntries(response.headers.entries()));
-      
       const result = await this.handleResponse<User>(response);
-      console.log('🌐 User API parsed response:', result);
       
       return result;
     } catch (error) {
-      console.error('🌐 Network error during user fetch:', error);
-      
       if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
         throw new Error('Network error: Unable to connect to the server. Please check your internet connection and try again.');
       }

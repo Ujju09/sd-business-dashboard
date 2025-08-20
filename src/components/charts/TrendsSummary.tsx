@@ -47,7 +47,7 @@ export function TrendsSummary() {
     const current = Number(trends[trends.length - 1]?.[key]) || 0;
     const previous = Number(trends[trends.length - 2]?.[key]) || 0;
     if (previous === 0) return 0;
-    return ((current - previous) / previous * 100);
+    return Math.round(((current - previous) / previous * 100) * 100) / 100;
   };
 
   const totalQuantityGrowth = calculateGrowthRate(data.quantity_billed_trends as unknown as Array<Record<string, unknown>>, 'total_quantity');
@@ -108,7 +108,7 @@ export function TrendsSummary() {
             title="Monthly Quantity"
             value={`${latestQuantity?.total_quantity?.toLocaleString() || 0} MT`}
             change={totalQuantityGrowth !== 0 ? {
-              value: Math.abs(totalQuantityGrowth),
+              value: Math.round(Math.abs(totalQuantityGrowth) * 100) / 100,
               label: "vs last month",
               type: totalQuantityGrowth >= 0 ? 'increase' : 'decrease'
             } : undefined}
@@ -123,7 +123,7 @@ export function TrendsSummary() {
             title="Monthly Orders"
             value={latestOrders?.total_orders?.toLocaleString() || 0}
             change={totalOrdersGrowth !== 0 ? {
-              value: Math.abs(totalOrdersGrowth),
+              value: Math.round(Math.abs(totalOrdersGrowth) * 100) / 100,
               label: "vs last month",
               type: totalOrdersGrowth >= 0 ? 'increase' : 'decrease'
             } : undefined}

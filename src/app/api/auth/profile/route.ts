@@ -12,8 +12,6 @@ export async function GET(request: NextRequest) {
         { status: 401 }
       );
     }
-
-    console.log('🌐 Proxying profile request to backend API');
     
     const response = await fetch(`${API_BASE_URL}/auth/profile/`, {
       method: 'GET',
@@ -31,8 +29,7 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(data);
-  } catch (error) {
-    console.error('🌐 Proxy error:', error);
+  } catch {
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

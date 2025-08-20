@@ -24,14 +24,9 @@ class BIAPIError extends Error {
 }
 
 async function biApiFetch<T>(endpoint: string, params?: Record<string, string | number | boolean | string[]>): Promise<T> {
-  console.group(`🔍 BI API Request: ${endpoint}`);
-  
   const token = storage.getToken();
-  console.log('📧 Token status:', token ? `✅ Found (${token.substring(0, 10)}...)` : '❌ Missing');
   
   if (!token) {
-    console.error('❌ No authentication token found');
-    console.groupEnd();
     throw new BIAPIError('Authentication token not found - please log in again', 401);
   }
 
@@ -48,7 +43,6 @@ async function biApiFetch<T>(endpoint: string, params?: Record<string, string | 
   
   // Add query parameters
   if (params && Object.keys(params).length > 0) {
-    console.log('📋 Request parameters:', params);
     const searchParams = new URLSearchParams();
     
     Object.entries(params).forEach(([key, value]) => {
@@ -66,8 +60,6 @@ async function biApiFetch<T>(endpoint: string, params?: Record<string, string | 
     }
   }
 
-  console.log('🌐 Final URL:', fullUrl);
-  console.log('🔑 Authorization Header:', `Token ${token.substring(0, 10)}...`);
 
   try {
     const response = await fetch(fullUrl, {
@@ -77,8 +69,6 @@ async function biApiFetch<T>(endpoint: string, params?: Record<string, string | 
       },
     });
 
-    console.log('📡 Response Status:', response.status, response.statusText);
-    console.log('📡 Response Headers:', Object.fromEntries(response.headers.entries()));
 
     if (!response.ok) {
       let errorMessage = `HTTP error! status: ${response.status}`;
@@ -86,33 +76,23 @@ async function biApiFetch<T>(endpoint: string, params?: Record<string, string | 
 
       try {
         const errorData: APIError = await response.json();
-        console.error('❌ Error Response Data:', errorData);
         errorMessage = errorData.error || errorMessage;
         errorDetail = errorData.detail;
       } catch (parseError) {
-        console.error('❌ Failed to parse error response:', parseError);
         // Try to get response as text
         try {
           const errorText = await response.text();
-          console.error('❌ Error Response Text:', errorText);
           errorMessage = errorText || errorMessage;
         } catch {
           // Use default message
         }
       }
-
-      console.groupEnd();
       throw new BIAPIError(errorMessage, response.status, errorDetail);
     }
 
     const data = await response.json();
-    console.log('✅ Response Data:', data);
-    console.groupEnd();
     return data;
   } catch (error) {
-    console.error('💥 Request failed:', error);
-    console.groupEnd();
-    
     if (error instanceof BIAPIError) {
       throw error;
     }

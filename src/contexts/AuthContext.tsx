@@ -22,29 +22,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Initialize auth state from storage
   useEffect(() => {
     const initializeAuth = async () => {
-      console.log('🚀 Initializing auth state...');
       try {
         const token = storage.getToken();
         const user = storage.getUser();
-        console.log('🚀 Found in storage - token:', token ? 'present' : 'null', 'user:', user ? 'present' : 'null');
 
         if (token) {
           // Verify token is still valid
-          console.log('🚀 Verifying token...');
           const isValid = await authAPI.verifyToken(token);
-          console.log('🚀 Token valid:', isValid);
           
           if (isValid) {
             // If we have a valid token but no user data, fetch it
             let currentUser = user;
             if (!currentUser) {
-              console.log('🚀 Token valid but no user data, fetching...');
               try {
                 currentUser = await authAPI.getCurrentUser(token);
                 storage.setUser(currentUser); // Store the fetched user data
-                console.log('🚀 Fetched and stored user data:', currentUser);
               } catch (userError) {
-                console.error('🚀 Failed to fetch user during init:', userError);
+                // Continue without user data if fetch fails
               }
             }
             
@@ -54,10 +48,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
               isLoading: false,
               isAuthenticated: true,
             });
-            console.log('🚀 Auth initialized successfully');
           } else {
             // Token is invalid, clear storage
-            console.log('🚀 Token invalid, clearing storage');
             storage.clearAll();
             setState({
               user: null,
@@ -67,10 +59,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
             });
           }
         } else {
-          console.log('🚀 No token found, user not authenticated');
           // Clear any orphaned user data
           if (user) {
-            console.log('🚀 Clearing orphaned user data');
             storage.removeUser();
           }
           setState({
@@ -81,7 +71,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
           });
         }
       } catch (error) {
-        console.error('🚀 Auth initialization error:', error);
         storage.clearAll();
         setState({
           user: null,
@@ -99,9 +88,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     try {
       setState(prev => ({ ...prev, isLoading: true }));
       
-      console.log('🔐 Starting login with credentials:', { username: credentials.username });
       const response = await authAPI.login(credentials);
-      console.log('🔐 Full login response:', response);
       
       // Check if response contains token data (handle both 'key' and 'token' field names)
       const token = response.key || response.token;
@@ -111,17 +98,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
       
       let user = response.user;
       
-      console.log('🔐 Extracted token:', token ? `${token.substring(0, 10)}...` : 'null');
-      console.log('🔐 User data in response:', user);
-      
       // If no user data in login response, fetch it separately
       if (!user) {
-        console.log('🔐 No user data in login response, fetching separately...');
         try {
           user = await authAPI.getCurrentUser(token);
-          console.log('🔐 Fetched user data separately:', user);
         } catch (userError) {
-          console.error('🔐 Failed to fetch user data:', userError);
           // Continue with login even if user fetch fails
         }
       }
@@ -130,9 +111,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       storage.setToken(token);
       if (user) {
         storage.setUser(user);
-        console.log('🔐 Stored in localStorage - token and user data');
-      } else {
-        console.warn('🔐 No user data to store, continuing with token only');
       }
 
       setState({
@@ -141,23 +119,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
         isLoading: false,
         isAuthenticated: true,
       });
-      console.log('🔐 Login successful, state updated');
     } catch (error) {
-      console.error('🔐 Login error:', error);
       setState(prev => ({ ...prev, isLoading: false }));
       throw error;
     }
   };
 
   const logout = async (): Promise<void> => {
-    console.log('🔐 Starting logout process...');
     try {
       // Perform local logout only (no server API call needed)
       await authAPI.logout();
       
       // Clear all local storage
       storage.clearAll();
-      console.log('🔐 Cleared local storage');
       
       // Update state
       setState({
@@ -166,9 +140,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         isLoading: false,
         isAuthenticated: false,
       });
-      console.log('🔐 Logout completed successfully');
     } catch (error) {
-      console.error('🔐 Logout error:', error);
       // Ensure cleanup even if something goes wrong
       storage.clearAll();
       setState({
@@ -188,7 +160,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       storage.setUser(user);
       setState(prev => ({ ...prev, user }));
     } catch (error) {
-      console.error('Refresh user error:', error);
       // If refresh fails, logout
       await logout();
     }

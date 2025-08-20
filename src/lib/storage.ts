@@ -51,17 +51,14 @@ export const storage = {
       
       // Handle corrupted or invalid data
       if (!userData || userData === 'undefined' || userData === 'null') {
-        console.warn('🔧 Invalid user data in localStorage:', userData);
         localStorage.removeItem(USER_KEY);
         return null;
       }
       
       try {
         const parsedUser = JSON.parse(userData);
-        console.log('🔧 Retrieved user from localStorage:', parsedUser);
         return parsedUser;
       } catch (error) {
-        console.error('🔧 Failed to parse user data from localStorage:', error, 'Raw data:', userData);
         localStorage.removeItem(USER_KEY); // Clear corrupted data
         return null;
       }

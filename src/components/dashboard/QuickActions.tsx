@@ -79,11 +79,9 @@ export function QuickActions() {
     switch (action) {
       case 'export':
         // TODO: Implement export functionality
-        console.log('Export reports');
         break;
       case 'filters':
         // TODO: Open advanced filters modal
-        console.log('Open filters');
         break;
       case 'refresh':
         // TODO: Refresh all data
